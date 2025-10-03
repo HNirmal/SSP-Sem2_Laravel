@@ -1,0 +1,1 @@
+<img src="{{ asset('logo/logo.png') }}" alt="App Logo" {{ $attributes }} />

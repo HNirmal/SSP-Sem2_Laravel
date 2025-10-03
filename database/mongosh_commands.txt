@@ -1,0 +1,45 @@
+// For all orders, add missing fields with default values
+
+db.orders.updateMany(
+  { shipping_info: { $exists: false } },
+  {
+    $set: {
+      shipping_info: {
+        name: "",
+        email: "",
+        phone: "",
+        country: "",
+        address: "",
+        same_billing: false
+      }
+    }
+  }
+);
+
+db.orders.updateMany(
+  { payment_method: { $exists: false } },
+  { $set: { payment_method: "" } }
+);
+
+db.orders.updateMany(
+  { notes: { $exists: false } },
+  { $set: { notes: "" } }
+);
+
+db.orders.updateOne(
+  { order_id: "ORD001" },
+  {
+    $set: {
+      shipping_info: {
+        name: "John Doe",
+        email: "john@example.com",
+        phone: "0771234567",
+        country: "Sri Lanka",
+        address: "123 Main St",
+        same_billing: true
+      },
+      payment_method: "card",
+      notes: "Leave at the doorstep"
+    }
+  }
+);
